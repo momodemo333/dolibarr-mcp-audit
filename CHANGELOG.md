@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.1] - 2026-12-07
+
+### Security
+- Call arguments are recorded with secrets masked: any argument whose name
+  looks like a password, key, token or secret (`pass`, `api_key`,
+  `smtp_password`, `access_token`, `webservices_key`…) is stored as `***`,
+  including inside JSON objects passed as strings (the `data` argument of
+  create/update tools). File contents (`filecontent`, `content_base64`) keep
+  only their size. `CallLog::redactArguments()` is public for hosts that log
+  elsewhere.
+
 ## [1.1.0] - 2026-09-29
 
 ### Added
